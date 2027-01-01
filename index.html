@@ -1580,7 +1580,7 @@ function tick(now, dt, fi) {
   }
   let patch = null;
   for (const [k, F] of Object.entries(facePatch)) {
-    const full = pose && pose.mode === 'full', on = wearingNew && (full ? k === poseName && (k === fe || !EXPR[k]) : k === fe);
+    const full = pose && pose.mode === 'full', on = wearingNew && k === (full ? poseName : fe);      // 全身の絵では、いつもその絵の顔を使う
     F.a = on && full ? 1 : on ? Math.min(1, F.a + dt * 9) : wearingNew && !(pose && pose.mode === 'full') ? Math.max(0, F.a - dt * 9) : 0;
     if (F.a > 0) { patch = F; F.blink = F.eyes.length > 0 && Math.max(bl[0], bl[1]) > 0; deformPatch(F, bl); deformPatchMouth(F, F.open ? lerp(1, .3 + .8 * open, S.talk) : 1); for (const d of F.deco) deformLayer(d.layer); deformLayer(F.under.layer);
       if (F.md && F.a > .5) for (let i = 1; i < lay.mouth.n * 2; i += 2) lay.mouth.pos[i] += F.md; }
